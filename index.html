@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>University Portal</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section id="roleSection" class="card fade">
+  <h2>Select Role</h2>
+  <button onclick="selectRole('admin')"><i class="fa fa-user-shield"></i> Admin</button>
+  <button onclick="selectRole('student')"><i class="fa fa-user"></i> Student</button>
+</section>
+
+<section id="loginSection" class="card hidden fade">
+  <h2>Login</h2>
+  <input id="username" placeholder="Username">
+  <input id="password" type="password" placeholder="Password">
+  <button onclick="login()">Login</button>
+  <p id="loginError"></p>
+</section>
+
+<section id="dashboard" class="hidden fade">
+  <header>
+    <h2 id="welcome"></h2>
+    <button onclick="logout()">Logout</button>
+  </header>
+
+  <nav>
+    <button onclick="showAnalyzer()">Student Analyzer</button>
+  </nav>
+
+  <div id="studentAnalyzer" class="module hidden">
+
+    
+    <div id="adminInputs" class="admin-box hidden">
+      <h3>Add / Edit Student</h3>
+      <input id="sname" placeholder="Student Name">
+      <div class="marks">
+        <input class="mark" type="number" placeholder="M1">
+        <input class="mark" type="number" placeholder="M2">
+        <input class="mark" type="number" placeholder="M3">
+        <input class="mark" type="number" placeholder="M4">
+        <input class="mark" type="number" placeholder="M5">
+      </div>
+      <button onclick="addStudent()">Save</button>
+    </div>
+
+  
+    <div class="stats">
+      <div class="stat-card">Total Students<br><span id="totalCount"></span></div>
+      <div class="stat-card">Class Average<br><span id="classAvg"></span></div>
+      <div class="stat-card">Topper<br><span id="topper"></span></div>
+    </div>
+
+   
+    <input id="search" placeholder="Search by name..." onkeyup="renderStudents()">
+
+   
+    <table>
+      <thead>
+        <tr>
+          <th>Rank</th><th>Name</th><th>Total</th>
+          <th>Average</th><th>Grade</th>
+          <th id="actionHead">Actions</th>
+        </tr>
+      </thead>
+      <tbody id="studentTable"></tbody>
+    </table>
+
+  </div>
+</section>
+
+<script src="app.js"></script>
+</body>
+</html>
